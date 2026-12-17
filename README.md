@@ -27,6 +27,7 @@ A responsive web application built with HTML, CSS, and Vanilla JavaScript to hel
 - JavaScript (ES6+)
 - Browser localStorage
 - Regular Expressions (Regex)
+<<<<<<< HEAD
 
 ## Project Structure
 
@@ -72,3 +73,50 @@ The CodeVibe report for the Summative Assignment – Building Responsive UI is a
 **Billy Mellika Assita Ouattara**
 
 Student at African Leadership University
+=======
+
+## Project Structure
+
+```text
+student-finance-tracker/
+│
+├── index.html
+├── main.css
+├── app.js
+├── search.js
+├── state.js
+├── storage.js
+├── ui.js
+├── validators.js
+├── seed.json
+│
+└── codevibe-reports/
+    └── summative-building-responsive-ui.report.json
+```
+
+## How to Run the Application Locally
+
+1. Clone the repository.
+2. Open the project folder in your terminal.
+3. Start a local server:
+
+```bash
+python -m http.server 8000
+```
+
+4. Open your browser and visit:
+
+```text
+http://localhost:8000
+```
+
+## CodeVibe Report
+
+The CodeVibe report for the Summative Assignment – Building Responsive UI is available in the `codevibe-reports` folder.
+
+## Author
+
+**Billy Mellika Assita Ouattara**
+
+Student at African Leadership University
+>>>>>>> origin/main
