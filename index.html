@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Finance Tracker</title>
+    <link rel="stylesheet" href="main.css"> 
+    <link rel="icon" href="data:,">
+</head> 
+<body>  
+    <a href="#main-content" class="skip-link">skip to main content</a>
+
+    <header>
+        <h1>Student Finance Tracker</h1>
+  <nav aria-label="Main navigation">
+    <ul>
+        <li><a href="#dashboard">Dashboard</a></li>
+        <li><a href="#records-section">Transactions</a></li>
+        <li><a href="#form-section">Add / Edit </a></li>
+        <li><a href="#settings-section">Settings</a></li>
+        <li><a href="#about-section">About</a></li>
+    </ul>
+  </nav>
+    </header>
+
+    <main id="main-content">
+        <section id="dashboard" aria-labelledby="dashboard-heading">
+            <h2 id="dashboard-heading">Dashboard & Stats</h2>
+            <div class="stat-card">
+                <h3>Total Records</h3>
+                 <p id="stat-total-records">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Total Spent</h3>
+                <p id="stat-total-spent">$0.00</p>
+            </div>
+            <div class="stat-card">
+                <h3>Top Category</h3>
+                <p id="stat-top-category">-</p>
+            </div>
+        </div>
+        <div id="budget-alert" aria-live="polite"
+        class="alert-message"></div>
+        </section>
+
+        <section id="records-section"
+        aria-labelledby="records-heading">
+    <h2 id="records-heading">Transactions List</h2>
+
+    <div class="controls-bar">
+        <div class="search-box">
+            <label for="search-input">Live Regex
+                search:</label>
+                <input type="text" id="search-input"
+                placeholder="Type pattern (e.g \.\d{2}\b)...">
+        </div>
+        <label class="checkbox-label">
+            <input type="checkbox" id="case-sensitive-toggle">
+case-sensitive
+        </label>
+        </div>
+
+        <div class="table-container">
+             <table id="records-table">
+                <thead>
+                    <tr>
+                        <th><button data-sort="description"
+                        class="sort-btn">Description ↕</button></th>
+                        <th><button data-sort="amount"
+                        class="sort-btn">Amount ↕</button></th>
+                        <th><button data-sort="date"
+                        class="sort-btn">category ↕</button></th>
+                        <th><button data-sort="date"
+                        class="sort-btn">Date ↕</button></th>
+                        <th>Action</th>
+                        </tr>
+                </thead>
+                <tbody id="table-body">
+                </tbody>
+             </table>
+            </div>
+    </section>
+<section id="form-section" aria-labelledby="form-heading">
+    <h2 id="form-heading">Add / Edit Transaction</h2>
+    <form id="transaction-form" novalidate>
+        <input type="hidden" id="record-id">
+
+        <div class="form-group">
+            <label for="description">Description:</label>
+            <input type="text" id="description" required
+            placeholder="e.g Lunch at cafetariat">
+            <span class="error-msg" id="error-description"
+            role="status"></span>  
+        </div>
+
+        <div class="form-group">
+            <label for="amount">Amount ($):</label>
+            <input type="number" step=""0.01" id="amount"
+            required placeholder="e.g 12.50">
+            <span class="error-msg" id=""error-amount"
+            role="status"></span>
+        </div>
+
+        <div class="form-group">
+            <label for="category">Category:</label>
+            <select id="category" required>
+                <option value="Food">Food</option>
+                <option value="Books">Books</option>
+                <option value="Transport">Transport</option>
+                <option
+                value="Entertainment">Entertaiment</option>
+                <option value="Fees">Fees</option>
+                <option value="other">Other</option>
+            </select>
+            <span class="error-msg" id="error-category"
+            role="status"></span>
+        </div>
+
+        <div class="form-group">
+            <label for="date">Date (YYY-MM-DD) :</label>
+            <input type="date" id="date" required>
+            <span class="error-msg" id=""error-date"
+            role="status"></span>
+        </div>
+        <button type="submit" id="submit-btn">Save
+            Transaction</button>
+        </form>
+            </section>
+
+            <section id="settings-section"
+            aria-labellelly="settings-heading">
+            <h2 id="settings-heading">Settings & Data</h2>
+            <div class="settings-action">
+                <button id="export-json-btn" class="btn">export
+                    JSON</button>
+                    <label for="import-json-file" class="btn file-label">import JSON</label>
+                    <input type="file" id="import-json-file" accept=".json"
+                    style="display: none;">
+            </div>
+
+            <div id="import-error" role="status"
+            class=""error-msg"></div>
+
+            <div class="budget-cap-config" style="margin-top: 15px;">
+                <label for="budget-cap-input">Monthly Budget Cap
+        ($):</label>
+                <input type="number" id="budget-cap-input"
+                placeholder="e.g 500">
+                <button id="set-cap-btn" class="btn">Set Cap</button>
+            </div>
+        </section>
+
+        <section id="about-section" aria-labelledby="about-heading">
+            <h2 id="about-heading" >About</h2>
+            <p>Author: Billy Mellika Assita Ouattara</p>
+            <p>Github Repository: <a href="https://github.com/bouattara-cpu/student-finance-tracker" target="_blank">Repository Link</a></p>
+        </section>
+    </main>
+
+         <footer>
+            <p>&copy; 2026 Student Finance Tracker </p>
+         </footer>
+
+         <script type="module" src="app.js"></script>
+        </body>
+    </html>
